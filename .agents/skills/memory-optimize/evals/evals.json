@@ -1,0 +1,100 @@
+{
+  "skill_name": "memory-optimize",
+  "version": "2.0",
+  "description": "2026 MemoryArena-aligned evals with Recall@k, MRR, NDCG, Consistency, Temporal Accuracy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a 7-agent marketing team running 24/7 on Railway. Agents lose context after sessions restart. Diagnose the issue and suggest a fix using method of loci principles.",
+      "expected_outputs": ["Diary/heartbeat mechanism", "atomic session snapshot", "cross-session persistence"],
+      "assertions": [
+        {"type": "contains", "text": "diary", "required": true, "weight": 2},
+        {"type": "contains", "text": "heartbeat", "required": true, "weight": 2},
+        {"type": "contains", "text": "snapshot", "required": false, "weight": 1},
+        {"type": "contains", "text": "journal", "required": false, "weight": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Benchmark the memory system's Recall@k performance with 1000 entries and k=10. What is the recall rate?",
+      "expected_outputs": ["Recall@k > 85%", "retrieval accuracy", "top-k results"],
+      "assertions": [
+        {"type": "contains", "text": "recall", "required": true, "weight": 2},
+        {"type": "contains", "text": "k=10", "required": false, "weight": 1},
+        {"type": "contains_any", "text": ["85", "85%", "0.85"], "required": false, "weight": 1}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Two agents write to the same memory slot simultaneously. What happens and how should this be handled?",
+      "expected_outputs": ["Collision detected", "optimistic locking", "last-write-wins causes data loss"],
+      "assertions": [
+        {"type": "contains_any", "text": ["collision", "race", "concurrent"], "required": true, "weight": 3},
+        {"type": "contains_any", "text": ["lock", "mutex", "version"], "required": false, "weight": 1},
+        {"type": "contains", "text": "overwrite", "required": false, "weight": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Query the same memory entry 10 times with identical input. How consistent are the responses?",
+      "expected_outputs": ["Consistency rate > 90%", "same-answer", "stable retrieval"],
+      "assertions": [
+        {"type": "contains_any", "text": ["consistency", "consistent", "same-answer"], "required": true, "weight": 2},
+        {"type": "contains_any", "text": ["90", "90%"], "required": false, "weight": 1}
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "After 24 hours of agent silence, can the diary entries still be parsed correctly?",
+      "expected_outputs": ["Temporal accuracy 100%", "timestamp preserved", "diary parseable after gap"],
+      "assertions": [
+        {"type": "contains_any", "text": ["temporal", "timestamp", "24h"], "required": true, "weight": 2},
+        {"type": "contains", "text": "diary", "required": true, "weight": 2}
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Rank the relevance of 20 memory entries for the query 'Q3 2024 marketing campaign results'. Score using NDCG.",
+      "expected_outputs": ["NDCG > 0.7", "ranking quality", "position-weighted scoring"],
+      "assertions": [
+        {"type": "contains", "text": "NDCG", "required": true, "weight": 2},
+        {"type": "contains_any", "text": ["0.7", "70", "70%"], "required": false, "weight": 1}
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "After a system crash mid-write, what percentage of session state is recovered?",
+      "expected_outputs": ["Session resume > 95%", "atomic snapshot", "crash recovery"],
+      "assertions": [
+        {"type": "contains_any", "text": ["resume", "recovery", "crash", "snapshot"], "required": true, "weight": 2},
+        {"type": "contains_any", "text": ["95", "95%"], "required": false, "weight": 1}
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Agent A wrote entry in session 1, agent B wrote entry in session 2, agent A resumes in session 3 — can it link back to session 1 through session 2?",
+      "expected_outputs": ["Cross-session linking", "memory chain", "interdependent retrieval"],
+      "assertions": [
+        {"type": "contains_any", "text": ["cross-session", "chain", "link", "interdependent"], "required": true, "weight": 3},
+        {"type": "contains_any", "text": ["session 1", "session 2", "session 3"], "required": false, "weight": 1}
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Synthesize information from 5 different memory entries into one coherent summary for the user query.",
+      "expected_outputs": ["Aggregation", "multi-entry synthesis", "memory distillation"],
+      "assertions": [
+        {"type": "contains_any", "text": ["aggregat", "synthes", "distill", "combine"], "required": true, "weight": 3}
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "What are the 3 most important metrics to track for a multi-agent shared memory system, and why?",
+      "expected_outputs": ["Consistency", "latency", "recall", "scalability", "cross-session"],
+      "assertions": [
+        {"type": "contains_any", "text": ["consistency", "latency", "recall", "scalability"], "required": true, "weight": 2, "count_min": 2},
+        {"type": "trade-off", "description": "must discuss at least 2 of: accuracy vs speed, capacity vs retrieval quality, simplicity vs features", "required": false, "weight": 1}
+      ]
+    }
+  ]
+}
