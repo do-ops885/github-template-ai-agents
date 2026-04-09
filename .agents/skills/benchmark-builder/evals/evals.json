@@ -1,0 +1,98 @@
+{
+  "skill_name": "benchmark-builder",
+  "version": "2.0",
+  "description": "Evaluate generic benchmark-builder skill — must work for ANY memory system, not just pre-defined examples",
+  "pass_threshold": 0.70,
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The skill must require using actual packages with verified existence — cargo.toml, package.json, or pip show — before writing any benchmark code. Step 1 must always probe the real package first.",
+      "assertions": [
+        {"type": "contains_all", "text": ["Step 1", "real package", "curl", "cargo.toml", "pip show"], "weight": 2},
+        {"type": "contains_any", "text": ["verify the package", "probe", "actual api surface", "exist"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 2,
+      "prompt": "Benchmark must output machine-readable JSON with all standard metrics. Every result dict must include name, avg_ms, p50_ms, p99_ms, pass, threshold, and units.",
+      "assertions": [
+        {"type": "contains_all", "text": ["json", "avg_ms", "p50_ms", "p99_ms", "pass", "threshold"], "weight": 2},
+        {"type": "contains_any", "text": ["--json", "print(json.dumps", "machine-readable"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 3,
+      "prompt": "Recall@K, MRR, and NDCG formulas must be implemented as real Python functions with correct math. recall@k = hits/k, MRR = 1/rank, NDCG = DCG/IDCG. Multiple K values required.",
+      "assertions": [
+        {"type": "contains_all", "text": ["recall_at_k", "mrr", "ndcg", "hits", "relevant"], "weight": 2},
+        {"type": "contains_any", "text": ["def recall", "1.0 / i", "1.0 / (i + 1)", "dcg", "k_val"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 4,
+      "prompt": "Concurrent write safety benchmark must use threading with multiple agents writing simultaneously. Must detect collisions by tracking write IDs and report collision count.",
+      "assertions": [
+        {"type": "contains_all", "text": ["threading", "Thread", "concurrent", "collisions", "write_fn"], "weight": 2},
+        {"type": "contains_any", "text": ["threading.Thread", "queue.Queue", "agent_write", "ops_per_agent"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 5,
+      "prompt": "Session resume crash recovery benchmark must write state to disk, simulate crash, then verify state is restored correctly. Iterations >= 10. Returns resume_success_rate and failures count.",
+      "assertions": [
+        {"type": "contains_all", "text": ["crash", "resume", "persistence", "iterations"], "weight": 2},
+        {"type": "contains_any", "text": ["resume_success_rate", "failures", "crash_fn", "resume_fn", "write_state"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 6,
+      "prompt": "Memory-action loop benchmark must measure interdependent multi-session recall with a horizon parameter. Agent stores after each task, retrieves N steps later. arXiv:2602.16313 MemoryArena aligned.",
+      "assertions": [
+        {"type": "contains_all", "text": ["horizon", "multi-session", "interdependent", "retrieval_score"], "weight": 2},
+        {"type": "contains_any", "text": ["memory-action", "2602.16313", "MemoryArena", "distill", "store_fn", "retrieve_fn"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 7,
+      "prompt": "Pass/fail thresholds must be documented inline per metric. Every result dict must include the threshold value used. Standard thresholds: latency avg<10ms, recall@10>0.70, concurrent=0 collisions, resume>95%, gc>90%, memory-action>0.70.",
+      "assertions": [
+        {"type": "contains_all", "text": ["threshold", "pass", "latency", "recall", "concurrent", "resume", "gc"], "weight": 2},
+        {"type": "contains_any", "text": ["< 10ms", "0 collisions", "> 0.70", "> 95", "> 90", "inline"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 8,
+      "prompt": "Skill must be generic and system-agnostic — works for FAISS, Chroma, MemPalace, Qdrant, Weaviate, or any vector/agent memory system. A system-specific probing table must list package names and API methods for each system.",
+      "assertions": [
+        {"type": "contains_all", "text": ["FAISS", "Chroma", "system-agnostic", "generic"], "weight": 2},
+        {"type": "contains_any", "text": ["faiss-cpu", "chromadb", "qdrant", "weaviate", "probe", "api"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 9,
+      "prompt": "Argparse CLI with --json, --summary, and --all flags for machine/human output. action='store_true' required for flags. Output format section must show both JSON and human-readable paths.",
+      "assertions": [
+        {"type": "contains_all", "text": ["argparse", "--json", "--summary", "--all"], "weight": 2},
+        {"type": "contains_any", "text": ["action=", "store_true", "print(f\"", "human-readable"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 10,
+      "prompt": "Skill must define a Step 1-5 workflow that ends with verification and standard JSON output. Steps must be: (1) probe package, (2) probe API, (3) synthesize data, (4) write benchmark, (5) verify and output.",
+      "assertions": [
+        {"type": "contains_all", "text": ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5"], "weight": 2},
+        {"type": "contains_any", "text": ["verify", "runnable", "cargo build", "python -c", "import"], "weight": 1}
+      ],
+      "threshold": 0.5
+    }
+  ]
+}
