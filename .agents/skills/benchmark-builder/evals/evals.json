@@ -1,0 +1,99 @@
+{
+  "skill_name": "benchmark-builder",
+  "version": "1.0",
+  "description": "Evaluate benchmark-builder skill against real-package benchmark creation requirements",
+  "pass_threshold": 0.7,
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The skill must require using actual packages with real API signatures, not just README summaries",
+      "context": "Step 1 requires fetching Cargo.toml or package.json from raw GitHub URLs",
+      "assertions": [
+        {"type": "contains_all", "text": ["cargo.toml", "package.json", "pyproject.toml"], "weight": 2},
+        {"type": "contains_any", "text": ["raw.githubusercontent.com", "real package", "actual api"], "weight": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Benchmark must output machine-readable JSON with avg_ms, p50_ms, p99_ms fields",
+      "context": "The standard metrics output format section shows the required JSON structure",
+      "assertions": [
+        {"type": "contains_all", "text": ["avg_ms", "p50_ms", "p99_ms"], "weight": 2},
+        {"type": "contains_any", "text": ["json", "machine-readable", "output"], "weight": 1}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Recall@K, MRR, NDCG formulas must be implemented as runnable code with real data",
+      "context": "Recall@K / MRR / NDCG section shows actual Python implementations",
+      "assertions": [
+        {"type": "contains_all", "text": ["recall_at_k", "mean_reciprocal_rank", "ndcg_at_k"], "weight": 2},
+        {"type": "contains_any", "text": ["def recall", "def mrr", "def ndcg"], "weight": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Concurrent write safety benchmark must use threading to simulate multi-agent writes",
+      "context": "Concurrent Write Safety section shows threading implementation",
+      "assertions": [
+        {"type": "contains_all", "text": ["threading", "thread", "concurrent", "write_log"], "weight": 2},
+        {"type": "contains_any", "text": ["def benchmark_concurrent", "collision", "total_ops"], "weight": 1}
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Session resume crash recovery benchmark must write actual state to disk and reload",
+      "context": "Session Resume / Crash Recovery section shows actual file read/write",
+      "assertions": [
+        {"type": "contains_all", "text": ["json.dump", "json.load", "persistence", "crash", "resume"], "weight": 2},
+        {"type": "contains_any", "text": ["os.path", "write_state", "resume_fn"], "weight": 1}
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Memory-action loop benchmark must measure interdependent multi-session retrieval",
+      "context": "MemoryArena-style Memory-Action Loop section measures task horizon retrieval",
+      "assertions": [
+        {"type": "contains_all", "text": ["memory-action", "interdependent", "multi-session", "retrieve_fn"], "weight": 2},
+        {"type": "contains_any", "text": ["horizon", "distill", "retrieval_score"], "weight": 1}
+      ],
+      "threshold": 0.5
+    },
+    {
+      "id": 7,
+      "prompt": "Pass/fail thresholds must be documented inline for each metric",
+      "context": "Pass/Fail Thresholds table documents inline thresholds per metric",
+      "assertions": [
+        {"type": "contains_all", "text": ["threshold", "latency", "recall", "mrr", "ndcg"], "weight": 2},
+        {"type": "contains_any", "text": ["| <", "| >", "pass", "fail"], "weight": 1}
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Rust criterion benchmarks must use black_box and real Hypervector types from the crate",
+      "context": "Rust Criterion Benchmark pattern shows actual use of Framework, Hypervector, black_box",
+      "assertions": [
+        {"type": "contains_all", "text": ["black_box", "hypervector", "framework", "criterion"], "weight": 2},
+        {"type": "contains_any", "text": ["bench_function", "criterion_group", "inject_concept"], "weight": 1}
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Argparse CLI with --json and --summary flags for machine vs human readable output",
+      "context": "Output Format section documents --json and --summary CLI flags",
+      "assertions": [
+        {"type": "contains_all", "text": ["argparse", "--json", "--summary"], "weight": 2},
+        {"type": "contains_any", "text": ["action=store_true", "print(json", "if __name__"], "weight": 1}
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Skill must define a Step 1-5 workflow that ends with cargo build or python syntax check verification",
+      "context": "Step 4 Verify section shows cargo build and python syntax check commands",
+      "assertions": [
+        {"type": "contains_all", "text": ["step 1", "step 2", "step 3", "step 4", "step 5"], "weight": 2},
+        {"type": "contains_any", "text": ["cargo build", "cargo run", "python -c", "syntax check"], "weight": 1}
+      ]
+    }
+  ]
+}
